@@ -1,0 +1,296 @@
+/**
+ * Hard Sci-Fi / Aerospace HUD Styles
+ */
+
+:root {
+  --hud-bg: #05080A;
+  --hud-panel: rgba(10, 16, 22, 0.82);
+  --hud-panel-solid: #0A1016;
+  --hud-panel-border: rgba(0, 240, 255, 0.35);
+  --hud-cyan: #00F0FF;
+  --hud-cyan-glow: rgba(0, 240, 255, 0.25);
+  --hud-amber: #FFB000;
+  --hud-amber-glow: rgba(255, 176, 0, 0.25);
+  --hud-red: #FF2A2A;
+  --hud-red-glow: rgba(255, 42, 42, 0.3);
+  --hud-green: #00FF88;
+  --hud-slate: #46606E;
+  --hud-text: #D2E7F5;
+  --hud-text-dim: #6F8B9C;
+}
+
+/* Base resets & typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'JetBrains Mono', 'Share Tech Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--hud-bg);
+  color: var(--hud-text);
+}
+
+/* Video Feed Tactical Treatment Filters */
+.video-filter-tactical {
+  filter: contrast(135%) brightness(85%) saturate(35%) hue-rotate(185deg);
+}
+
+.video-filter-raw {
+  filter: none;
+}
+
+.video-filter-night-vision {
+  filter: contrast(165%) brightness(115%) saturate(0%) sepia(100%) hue-rotate(85deg);
+}
+
+.video-filter-monochrome {
+  filter: contrast(175%) brightness(85%) grayscale(100%);
+}
+
+/* CRT Scanlines Overlay */
+.hud-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25),
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Dark Vignette */
+.hud-vignette {
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 35%,
+    rgba(5, 8, 10, 0.45) 75%,
+    rgba(5, 8, 10, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+/* CRT Sweep Beam */
+@keyframes radarSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.hud-radar-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.4) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  opacity: 0.6;
+  animation: radarSweep 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Panel Responsive Positioning */
+@media (max-width: 1200px) {
+  .hud-terminal-panel {
+    bottom: 84px !important;
+  }
+  .hud-biometric-panel {
+    bottom: 84px !important;
+  }
+}
+.hud-panel {
+  background-color: var(--hud-panel);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hud-panel-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  position: relative;
+}
+
+.hud-chamfer-tl {
+  clip-path: polygon(
+    12px 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 12px
+  );
+}
+
+.hud-chamfer-tr {
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 12px) 0%,
+    100% 12px,
+    100% 100%,
+    0% 100%
+  );
+}
+
+.hud-chamfer-both {
+  clip-path: polygon(
+    10px 0%,
+    calc(100% - 10px) 0%,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0% calc(100% - 10px),
+    0% 10px
+  );
+}
+
+/* Sci-Fi Micro-Labels & Badges */
+.hud-tag {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 1px;
+}
+
+.hud-tag-cyan {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--hud-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+}
+
+.hud-tag-amber {
+  background: rgba(255, 176, 0, 0.15);
+  color: var(--hud-amber);
+  border: 1px solid rgba(255, 176, 0, 0.4);
+}
+
+.hud-tag-red {
+  background: rgba(255, 42, 42, 0.2);
+  color: var(--hud-red);
+  border: 1px solid rgba(255, 42, 42, 0.5);
+  animation: pulseAlarm 1.2s ease-in-out infinite alternate;
+}
+
+.hud-tag-pink {
+  background: rgba(255, 77, 148, 0.2);
+  color: #FF4D94;
+  border: 1px solid rgba(255, 77, 148, 0.5);
+}
+
+.hud-tag-green {
+  background: rgba(0, 255, 136, 0.15);
+  color: var(--hud-green);
+  border: 1px solid rgba(0, 255, 136, 0.4);
+}
+
+.hud-tag-slate {
+  background: rgba(70, 96, 110, 0.25);
+  color: var(--hud-text-dim);
+  border: 1px solid rgba(70, 96, 110, 0.5);
+}
+
+@keyframes pulseAlarm {
+  0% {
+    opacity: 0.6;
+    box-shadow: 0 0 4px rgba(255, 42, 42, 0.2);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 42, 42, 0.6);
+  }
+}
+
+/* Custom Tactical Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 10, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hud-cyan);
+}
+
+/* Tactical Button Styling */
+.hud-btn {
+  background: rgba(11, 20, 28, 0.8);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  color: var(--hud-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  transition: all 0.15s ease-in-out;
+  position: relative;
+  outline: none;
+}
+
+.hud-btn:hover {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: var(--hud-cyan);
+  color: #FFFFFF;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.hud-btn.active {
+  background: rgba(0, 240, 255, 0.22);
+  border-color: var(--hud-cyan);
+  color: var(--hud-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.hud-btn-amber.active {
+  background: rgba(255, 176, 0, 0.22);
+  border-color: var(--hud-amber);
+  color: var(--hud-amber);
+  box-shadow: 0 0 8px rgba(255, 176, 0, 0.3);
+}
+
+.hud-btn-red.active {
+  background: rgba(255, 42, 42, 0.22);
+  border-color: var(--hud-red);
+  color: var(--hud-red);
+  box-shadow: 0 0 8px rgba(255, 42, 42, 0.3);
+}
+
+/* Reticle rotation */
+@keyframes spinReticle {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hud-spin-slow {
+  animation: spinReticle 16s linear infinite;
+}

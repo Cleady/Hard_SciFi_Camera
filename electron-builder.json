@@ -1,0 +1,20 @@
+{
+  "appId": "com.hardscifi.biometric.hud",
+  "productName": "Biometric HUD Scanner",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*"
+  ],
+  "win": {
+    "target": [
+      "portable"
+    ]
+  },
+  "portable": {
+    "artifactName": "${productName}-Portable.${ext}"
+  },
+  "asar": true
+}
